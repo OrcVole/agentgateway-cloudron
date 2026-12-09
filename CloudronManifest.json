@@ -6,8 +6,8 @@
   "icon": "file://logo.png",
   "description": "file://DESCRIPTION.md",
   "changelog": "file://CHANGELOG.md",
-  "version": "1.0.5",
-  "upstreamVersion": "1.7.0",
+  "version": "1.0.6",
+  "upstreamVersion": "1.8.1",
   "healthCheckPath": "/ui/",
   "httpPort": 15000,
   "httpPorts": {
@@ -39,5 +39,5 @@
   "mediaLinks": [
     "https://raw.githubusercontent.com/OrcVole/agentgateway-cloudron/main/screenshots/admin-overview.png"
   ],
-  "dockerImage": "ghcr.io/orcvole/agentgateway-cloudron@sha256:eb0adadcaba17aab003133fe60cdd10b2421efa61a0c499fa485f5c7a2ac9590"
+  "dockerImage": "ghcr.io/orcvole/agentgateway-cloudron@sha256:3fb4b4fd97436ad4327130743a7b2dd4459d0d843c31eb80a692f73cc105f34c"
 }

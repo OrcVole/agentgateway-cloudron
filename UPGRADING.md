@@ -27,10 +27,10 @@ release gates below exist to catch the two ways a bump can break.
 
 ## Current pin
 
-- Upstream: `v1.7.0` (stable, released 2026-10-27).
-- Image: `ghcr.io/agentgateway/agentgateway:v1.7.0` (mirror `cr.agentgateway.dev/agentgateway:v1.7.0`).
+- Upstream: `v1.8.1` (stable, released 2026-12-01).
+- Image: `ghcr.io/agentgateway/agentgateway:v1.8.1` (mirror `cr.agentgateway.dev/agentgateway:v1.8.1`).
 - Image digest at packaging time:
-  `sha256:60216aafb03d37f94e952ff3d51d2f630a65b10ecaebdc0a864882f92610c45b`.
+  `sha256:d6298255637ec9712b02287d7eb097dc419dd2093b0946567714b51838b9b695`.
 
 This is the first stable of the v1.3 line, which carries the rebuilt UI, AI cost analysis,
 virtual models, reusable providers, and guardrails. The binary lives at `/app/agentgateway`
@@ -45,7 +45,7 @@ Three checks gate every upstream bump. All are mandatory, not advice.
 ### Gate 1: binary and base linkage
 
 The agentgateway binary is dynamically linked against glibc. At the current pin it requires a
-maximum symbol version of `GLIBC_2.39`, which `cloudron/base:6.0.1` (glibc 2.43) provides with room
+maximum symbol version of `GLIBC_2.39`, which `cloudron/base:6.0.2` (glibc 2.43) provides with room
 to spare. A future upstream toolchain bump past `GLIBC_2.43` would fail on this
 base, and it would fail at runtime, not at build time. So before shipping any new version,
 extract the new binary and run, against the target base image:
