@@ -12,7 +12,7 @@ in-place edit rather than fragile text substitution.
 
 ## Decision
 
-- **Node (npx):** since package 1.0.3 the package brings its own, because `cloudron/base:6.0.2` ships
+- **Node (npx):** since package 1.0.3 the package brings its own, because `cloudron/base:6.0.3` ships
   no Node (base 5.0.0 supplied 22.14.0). Node 24.24.0 with npm and npx is unpacked from the official nodejs.org release tarball
   (sha256 checked in the Dockerfile; the 2026-12-07 security release, before its Docker image existed) in a build stage and copied to `/usr/local/node-24.24.0` and linked onto PATH. npm is a
   runtime dependency because stdio MCP servers are launched with `npx`.

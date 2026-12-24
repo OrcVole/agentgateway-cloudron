@@ -1,3 +1,7 @@
+[1.0.7]
+
+- Base image cloudron/base 6.0.3: Ubuntu security and maintenance updates (among them glibc, curl, GnuPG and jq). The application itself is unchanged.
+
 [1.0.6]
 
 - Base image cloudron/base 6.0.2 (Ubuntu security updates).

@@ -6,7 +6,7 @@
 #
 # The official agentgateway image is distroless (Chainguard glibc-dynamic). We copy only the
 # single binary from it (the admin UI is embedded in that binary) onto cloudron/base. The
-# binary requires at most GLIBC_2.39, which cloudron/base:6.0.2 (glibc 2.43) provides with room to
+# binary requires at most GLIBC_2.39, which cloudron/base:6.0.3 (glibc 2.43) provides with room to
 # spare; every version bump must still re-run the linkage gate in UPGRADING.md.
 
 ARG AGENTGATEWAY_VERSION=v1.8.1
@@ -22,7 +22,7 @@ FROM ghcr.io/agentgateway/agentgateway:v1.8.1@sha256:d6298255637ec9712b02287d7eb
 # path of its own so a base bump cannot move it (field guide #291).
 # Official Node.js 24.24.0 (security release 2026-12-07) from nodejs.org, checked against the release's SHASUMS256.txt,
 # whose signature was verified with the Node release keys (estate evidence). Same paths as the official Docker image.
-FROM docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b AS node
+FROM docker.io/cloudron/base:6.0.3@sha256:ea744c8ea9444a4a04a5e73de8e9dff6e40c69f6c7d1992147e7674710d00979 AS node
 ARG NODE_VERSION=24.24.0
 ARG NODE_SHA256=e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17
 RUN set -eux; curl -fsSL -o /tmp/node.tar.xz "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz"; \
@@ -32,10 +32,10 @@ RUN set -eux; curl -fsSL -o /tmp/node.tar.xz "https://nodejs.org/dist/v${NODE_VE
 
 # --- Stage 2: the Cloudron app image -----------------------------------------------------
 # Pinned by digest per the Cloudron packaging skill (the final stage must be this exact base
-# so the file manager, web terminal, and log viewer work). Tag 6.0.2 = this digest.
-FROM docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b
+# so the file manager, web terminal, and log viewer work). Tag 6.0.3 = this digest.
+FROM docker.io/cloudron/base:6.0.3@sha256:ea744c8ea9444a4a04a5e73de8e9dff6e40c69f6c7d1992147e7674710d00979
 
-# cloudron/base:6.0.2 provides gosu, curl, tini and ca-certificates, but no Node.js. We add Node
+# cloudron/base:6.0.3 provides gosu, curl, tini and ca-certificates, but no Node.js. We add Node
 # (copied from the pinned node image, with npm and npx because the runtime calls them) and two
 # pinned, checksum-verified static tools:
 #   - uv  : runs uvx-based (Python) MCP servers out of the box.

@@ -92,11 +92,11 @@ Current pins (confirm at build time, see below):
 |--------------------------|------------------------------|-------|
 | agentgateway (upstream)  | `v1.8.1`                     | Current stable, released 2026-12-01. Verified to run on the base, see below. |
 | agentgateway image       | `ghcr.io/agentgateway/agentgateway:v1.8.1` | Mirror: `cr.agentgateway.dev/agentgateway:v1.8.1`. Roughly 88 MB, single binary at `/app/agentgateway`, UI embedded, default user 65532. |
-| Cloudron base image      | `cloudron/base:6.0.2`        | Ubuntu 26.04, glibc 2.43. Bundles gosu, curl, tini, ca-certificates; no Node, so the package copies in Node 24.24.0 with npm and npx. |
+| Cloudron base image      | `cloudron/base:6.0.3`        | Ubuntu 26.04, glibc 2.43. Bundles gosu, curl, tini, ca-certificates; no Node, so the package copies in Node 24.24.0 with npm and npx. |
 | Cloudron box (target)    | `9.1.x`                      | Our box is on the 9.1 line. |
 
 The agentgateway v1.8.1 binary requires a maximum symbol version of `GLIBC_2.39`, which the base
-(`cloudron/base:6.0.2`, glibc 2.43) provides with room to spare. Every version bump
+(`cloudron/base:6.0.3`, glibc 2.43) provides with room to spare. Every version bump
 must re-run the linkage check (`ldd` plus `agentgateway -V` on the base image) before shipping. See
 UPGRADING.md.
 
